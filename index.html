@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 트렌드 브리핑 보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#1f2a22; --ink2:#55605a; --mute:#8a948d; --line:#e6e1d3;
+    --forest:#1f3d2b; --card:#ffffff;
+    --claude:#2e9a4f; --gemini:#2b8fd1; --gpt:#d99a00;
+    --claudeBg:#e7f5ea; --geminiBg:#e4f2fb; --gptBg:#fdf3d8;
+    --warn:#c2410c; --warnBg:#ffe8dc;
+    --page:#f7f1e3; --navBg:#ece2c9; --navLine:#ddd1b3;
+    --heroBg:#f7f1e3; --heroSoft:#9aa59c;
+    --chipBg:#2e9a4f; --chipInk:#fff; --bar:#9fd1ad; --barHi:#2e9a4f; --noteBg:#d5d3ca;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:.01em}
+  .num, .big, .d, .kv{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:5;background:var(--navBg);backdrop-filter:blur(8px);border-bottom:1px solid var(--navLine)}
+  .nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:var(--forest);white-space:nowrap}
+  .logo i{width:30px;height:30px;border-radius:10px;background:var(--forest);display:grid;place-items:center}
+  .pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+  .pills a{text-decoration:none;font-size:14.5px;font-weight:700;padding:7px 14px;border-radius:999px;color:var(--ink2);white-space:nowrap;border:1px solid transparent}
+  .pills a.on{background:var(--forest);color:#fff}
+  .pills a:hover{border-color:var(--line);background:#fff}
+  .pills a{transition:background-color .2s ease, box-shadow .2s ease, border-color .2s ease}
+  /* 선택된 메뉴에 마우스를 올리면: 흰 바탕 + 초록 글씨 */
+  .pills a.on:hover{background:#fff;color:#2e9a4f;border-color:transparent}
+  .datepill{font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+
+  /* hero */
+  .hero{background:var(--heroBg);padding:40px 0 30px}
+  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em;color:var(--forest)}
+  .hero h1 .l1{display:block;font-size:clamp(36px,6.4vw,62px);font-weight:900;line-height:1.12;letter-spacing:-.02em}
+  .hero h1 .l2{display:block;margin-top:6px;font-size:clamp(30px,5vw,50px);font-weight:800;line-height:1.15;color:var(--forest);letter-spacing:-.01em}
+  .hero p{margin:12px 0 0;color:var(--ink2);font-size:16px}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chipBg);color:var(--chipInk);vertical-align:middle}
+
+  /* kpi */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:4px;position:relative}
+  .card{background:var(--card);border-radius:22px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(31,61,43,.06)}
+  .kpi{padding:18px 18px 16px}
+  .kpi .lab{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);font-weight:600}
+  .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .kpi .big{font-size:40px;font-weight:800;line-height:1.1;margin-top:10px;color:var(--forest)}
+  .kpi .big small{font-size:16px;font-weight:600;color:var(--mute);margin-left:4px;letter-spacing:.02em}
+  .kpi .foot{font-size:13.5px;color:var(--ink2);margin-top:6px}
+  .ringwrap{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .ringtxt .kv{font-size:26px;font-weight:800;color:var(--forest)}
+  .ringtxt div{font-size:13.5px;color:var(--ink2)}
+
+  /* charts */
+  .row2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+  .panel{padding:18px 20px}
+  .panel h3{margin:0;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .panel h3 small{font-weight:500;color:var(--mute);font-size:13.5px}
+  .bars{position:relative;margin-top:10px}
+  .bars svg{display:block;width:100%;height:auto;overflow:visible}
+  .tip{position:absolute;pointer-events:none;background:var(--forest);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+  .hbar{margin-top:14px;display:grid;gap:12px}
+  .hrow{display:grid;grid-template-columns:84px 1fr 52px;align-items:center;gap:10px;font-size:14.5px}
+  .hrow .nm{display:flex;align-items:center;gap:6px;font-weight:600}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .track{height:14px;background:#f2efe6;border-radius:8px;overflow:hidden}
+  .fill{height:100%;border-radius:8px}
+  .hrow .kv{font-weight:700;text-align:right}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:12px}
+  .legend span{display:flex;align-items:center;gap:6px}
+
+  /* sections */
+  .secs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 0}
+  .sec{padding:18px 18px 8px;display:flex;flex-direction:column}
+  .sechead{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .sechead .n{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--forest);flex:none}
+  .sechead h2{font-size:18px;margin:0;line-height:1.3}
+  .sec .sub{font-size:13.5px;color:var(--mute);margin:0 0 0 42px}
+  #list1,#list2,#list3{border-top:2px solid var(--line);margin-top:16px;padding-top:6px}
+  .item{border-top:1px solid var(--line);padding:12px 2px}
+  .item:first-of-type{border-top:0}
+  .item b{display:block;font-size:16px;line-height:1.45;margin-bottom:3px}
+  .item p{margin:0;font-size:14.5px;color:var(--ink2)}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:13px}
+  .d{font-weight:700;background:#f4f1e8;padding:2px 9px;border-radius:999px}
+  .co{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:600}
+  .co.claude{background:var(--claudeBg)} .co.gemini{background:var(--geminiBg)} .co.gpt{background:var(--gptBg)}
+  .src{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+  .tag{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .tag.warn{background:var(--warnBg);color:var(--warn)}
+  .tag.us{background:#ecebf8;color:#4b4b9a}
+
+  .note{margin:14px 0 0;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;background:var(--noteBg);border:0}
+  .note p{margin:0;font-size:14.5px;color:var(--ink)}
+  footer{text-align:center;color:var(--mute);font-size:13px;padding:22px 0 34px}
+
+  @media (max-width:900px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .row2,.secs{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+    .pills{order:3;flex-basis:100%}
+    .kpi .big{font-size:34px}
+    .kpi{padding:14px}
+    .kpi .lab{font-size:13px;gap:6px;line-height:1.35}
+    .ico{width:26px;height:26px}
+  }
+
+  /* --- 날짜 고르기 (펼치기·접기) --- */
+  :root{ --etc:#8a948d; --etcBg:#eeeeea; }
+  .co.etc{background:var(--etcBg)}
+  .datebox{position:relative}
+  .datebtn{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);
+    background:#fff;border:1px solid var(--line);padding:7px 12px 7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    font-variant-numeric:tabular-nums;letter-spacing:.04em;transition:box-shadow .2s, border-color .2s}
+  .datebtn:hover{border-color:#cfc3a3}
+  .datebtn[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(46,154,79,.18);border-color:var(--claude)}
+  .datebtn .cnt{font-size:12px;font-weight:700;background:var(--claudeBg);color:var(--forest);padding:1px 7px;border-radius:999px;letter-spacing:.02em}
+  .chev{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .datebtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+  .datepanel{position:absolute;right:0;top:calc(100% + 8px);width:270px;background:#fff;border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 14px 34px rgba(31,61,43,.16);overflow:hidden;
+    display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-6px);visibility:hidden;
+    transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1), opacity .22s ease, transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear .3s}
+  .datepanel.open{grid-template-rows:1fr;opacity:1;transform:none;visibility:visible;
+    transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1), opacity .22s ease, transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s}
+  .datepanel > div{min-height:0}
+  .dphead{padding:12px 16px 6px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.06em}
+  .dplist{list-style:none;margin:0;padding:0 8px 8px}
+  .dplist li{margin:0}
+  .dpitem{width:100%;display:flex;align-items:center;gap:10px;font:inherit;text-align:left;background:none;border:0;cursor:pointer;
+    padding:10px 10px;border-radius:12px;color:var(--ink)}
+  .dpitem:hover,.dpitem:focus-visible{background:#f6f2e7;outline:none}
+  .dpitem .dd{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.06em;font-size:15px}
+  .dpitem .ds{font-size:12.5px;color:var(--mute)}
+  .dpitem .tick{margin-left:auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .dpitem[aria-current="true"]{background:var(--claudeBg)}
+  .dpitem[aria-current="true"] .tick{background:var(--claude)}
+  .new{font-size:11.5px;font-weight:800;background:#2e9a4f;color:#fff;padding:1px 7px;border-radius:999px;letter-spacing:.02em}
+
+  /* 날짜를 바꿀 때 내용이 부드럽게 바뀌게 */
+  #board{transition:opacity .2s ease, transform .2s ease}
+  #board.swap{opacity:0;transform:translateY(6px)}
+
+  @media (prefers-reduced-motion: reduce){
+    .datepanel,.datepanel.open,.chev,#board{transition:none}
+  }
+  @media (max-width:520px){
+    .datebox{margin-left:auto}
+    .datepanel{width:min(270px,calc(100vw - 40px))}
+  }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></i>AI 브리핑</div>
+  <div class="pills">
+    <a class="on" href="#top">한눈에</a><a href="#s1">주요 뉴스</a><a href="#s2">활용 사례</a><a href="#s3">새 도구</a>
+  </div>
+  <div class="datebox">
+    <button class="datebtn" id="dateBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="datePanel">
+      <span id="dateLabel">날짜</span>
+      <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="datepanel" id="datePanel"><div>
+      <div class="dphead">지난 브리핑 보기</div>
+      <ul class="dplist" id="dateList" role="listbox" aria-label="브리핑 날짜"></ul>
+    </div></div>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="chip">연습판 · 고급반 1회차 미리 만들기</span>
+  <h1 style="margin-top:14px"><span class="l1">오늘의 AI, 한눈에.</span><span class="l2" id="heroSub"></span></h1>
+  <p id="heroRange"></p>
+</div></header>
+
+<main class="wrap" id="board">
+  <section class="kpis">
+    <div class="card kpi">
+      <div class="lab"><span class="ico" style="background:var(--claudeBg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>이번에 모은 소식</div>
+      <div class="big"><span id="kTotal">0</span><small>건</small></div>
+      <div class="foot">세 칸에 3건씩</div>
+    </div>
+    <div class="card kpi">
+      <div class="lab"><span class="ico" style="background:var(--claudeBg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>가장 많이 나온 곳</div>
+      <div class="big"><span id="kTop">0</span><small id="kTopName">건</small></div>
+      <div class="foot" id="kTopFoot"></div>
+    </div>
+    <div class="card kpi">
+      <div class="lab"><span class="ico" style="background:var(--warnBg)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg></span>출처 확인 상태</div>
+      <div class="ringwrap">
+        <svg width="64" height="64" viewBox="0 0 64 64" role="img" id="ringSvg">
+          <circle cx="32" cy="32" r="26" fill="none" stroke="#f2efe6" stroke-width="9"/>
+          <circle id="ringArc" cx="32" cy="32" r="26" fill="none" stroke="var(--claude)" stroke-width="9" stroke-linecap="round"
+            stroke-dasharray="0 163.4" transform="rotate(-90 32 32)" style="transition:stroke-dasharray .5s ease"/>
+        </svg>
+        <div class="ringtxt"><span class="kv" id="kRing">0/0</span><div id="kRingFoot"></div></div>
+      </div>
+    </div>
+    <div class="card kpi">
+      <div class="lab"><span class="ico" style="background:#ecebf8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4b4b9a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>아직 미국에서만</div>
+      <div class="big"><span id="kUs">0</span><small>건</small></div>
+      <div class="foot" id="kUsFoot"></div>
+    </div>
+  </section>
+
+  <section class="row2">
+    <div class="card panel">
+      <h3>날짜별 소식 수 <small>막대에 마우스를 올려 보세요</small></h3>
+      <div class="bars" id="bars"><div class="tip" id="tip"></div></div>
+    </div>
+    <div class="card panel">
+      <h3>회사별 소식 수 <small id="coTotal"></small></h3>
+      <div class="hbar" id="hbar"></div>
+      <div class="legend"><span>클로드 = 앤트로픽 · 제미나이 = 구글 · ChatGPT = 오픈AI</span></div>
+    </div>
+  </section>
+
+  <section class="secs">
+    <article class="card sec" id="s1">
+      <div class="sechead"><span class="n">1</span><h2>오늘의 AI 주요 뉴스<br>3줄 요약</h2></div>
+      <p class="sub">큰 흐름</p><div id="list1"></div>
+    </article>
+    <article class="card sec" id="s2">
+      <div class="sechead"><span class="n">2</span><h2>AI 비서·에이전트<br>활용 사례</h2></div>
+      <p class="sub">사람들이 실제로 어떻게 쓰는지</p><div id="list2"></div>
+    </article>
+    <article class="card sec" id="s3">
+      <div class="sechead"><span class="n">3</span><h2>새로 나온<br>AI 도구·기능</h2></div>
+      <p class="sub">무엇이 새로 나왔나</p><div id="list3"></div>
+    </article>
+  </section>
+
+  <div class="card note">
+    <span class="ico" style="background:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+    <p><b>읽는 법</b> · 날짜는 소식이 나온 날이에요. <span class="tag warn">보도 · 확인 필요</span>는 회사 공식 발표가 아니라 보도로 나온 소식, <span class="tag us">미국</span>은 아직 미국에서만 되는 기능이에요.<br>
+    오른쪽 위 <b>날짜 단추</b>를 누르면 지난 브리핑을 골라 볼 수 있어요. 지금은 손으로 채운 <b>연습판</b>이고, 수업에서 배운 뒤 <b>매일 아침 저절로 쌓이는 보드</b>로 키울 거예요.</p>
+  </div>
+</main>
+<footer>나만의 AI 트렌드 브리핑 보드 · 마지막으로 채운 날 <span class="num" id="lastDay"></span></footer>
+
+<script>
+/* ===== 브리핑 기록: 새 날짜는 맨 위에 하나씩 더하면 돼요 ===== */
+var BRIEFINGS = [
+  { id:"2026-12-15", label:"2026. 12. 15 (화)", short:"12/15 (화)",
+    range:"어제와 오늘(12/14 ~ 12/15)", days:["12/14","12/15"],
+    s1:[
+      {t:"딥시크, 새 공개 모델 V4.1-Flash 출시", p:"누구나 내려받아 쓸 수 있게(MIT 라이선스) 공개했고, 도구 여러 개를 한꺼번에 부를 수 있대요.", d:"12/14", co:"etc", name:"딥시크", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"},
+      {t:"클라우드플레어, AI 회사와 7년 계약", p:"이름을 밝히지 않은 미국 AI 회사와 86억 달러가 넘는 CPU(컴퓨터 두뇌) 계약을 맺었어요.", d:"12/14", co:"etc", name:"클라우드플레어", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"},
+      {t:"오라클, 클라우드 매출 80% 늘어", p:"2분기 매출이 38% 늘어 221억 달러였고, 구글·메타 등과 420억 달러어치 새 클라우드 계약을 맺었대요.", d:"12/14", co:"etc", name:"오라클", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"}
+    ],
+    s2:[
+      {t:"사람 대신 AI 에이전트가 보는 질문 사이트", p:"개발자 질문 사이트 스택오버플로가 AI 코딩 에이전트용 사이트를 소개했어요. 엔지니어 두 명이 만들었대요.", d:"12/14", co:"etc", name:"스택오버플로", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"},
+      {t:"앤트로픽, 사용자 49만 명에게 물어보니", p:"490,074명 설문에서 묻지 않았는데도 'AI에 너무 기대게 된다'는 걱정이 먼저 나왔대요.", d:"12/14", co:"claude", name:"클로드", src:"AI Tools Recap", url:"https://www.aitoolsrecap.com/Month/December"},
+      {t:"엔비디아, 에이전트로 어려운 계산 문제 해결", p:"코딩 에이전트에게 맡겨 최적화 오차를 91%에서 0.67%로 줄였고, 비용은 약 32달러였대요.", d:"12/14", co:"etc", name:"엔비디아", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"}
+    ],
+    s3:[
+      {t:"ChatGPT, 대화·작업 탭을 하나로", p:"Chat과 Work 탭이 합쳐졌고, ChatGPT와 Codex(코딩 도구)가 사용량을 함께 나눠 써요.", d:"12/14", co:"gpt", name:"ChatGPT", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"},
+      {t:"일레븐랩스, 노래까지 하는 더빙 모델", p:"Eleven Dubbing v2.5는 90개가 넘는 언어로 노래까지 더빙할 수 있대요.", d:"12/15", co:"etc", name:"일레븐랩스", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"},
+      {t:"메타, 코드가 안전한지 검사하는 도구 3종", p:"수학 증명 검사기(Lean)로 코드가 안전한지 확인하는 공개 도구를 내놨어요.", d:"12/14", co:"etc", name:"메타", src:"AI Weekly", url:"https://aiweekly.co/es/alerts"}
+    ]
+  },
+  { id:"2026-12-14", label:"2026. 12. 14 (월)", short:"12/14 (월)",
+    range:"최근 일주일(12/8 ~ 12/13)", days:["12/8","12/9","12/10","12/11","12/12","12/13"],
+    s1:[
+      {t:"ChatGPT에 새 모델 GPT-6.3 Astra", p:"코딩, 시각 디자인, 분석 실력이 좋아졌다고 오픈AI가 밝혔어요.", d:"12/11", co:"gpt", name:"ChatGPT", src:"공식 업데이트 노트", url:"https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+      {t:"구글, 이미지 모델 Nano Banana 3 공개", p:"그림 속 물건을 하나씩 따로 고치고, 이미지를 층(레이어)으로 나눠 준대요.", d:"12/9", co:"gemini", name:"제미나이", src:"AI Tools Recap", url:"https://www.aitoolsrecap.com/Month/December"},
+      {t:"앤트로픽, 나스닥100 편입 소식", p:"미국 기술주 대표 지수에 들어간다는 보도예요. 공식 발표로 한 번 더 확인해요.", d:"12/13", co:"claude", name:"클로드", tags:["warn"], src:"AI Tools Recap", url:"https://www.aitoolsrecap.com/Month/December"}
+    ],
+    s2:[
+      {t:"클로드가 회계 장부를 읽고 고쳐요", p:"퀵북스(QuickBooks)를 연결해 장부를 보고 기록까지 맡길 수 있게 됐어요.", d:"12/8", co:"claude", name:"클로드", tags:["us"], src:"OpenTools", url:"https://opentools.ai/news/claude-cryptanalysis-ban-usage-policy-what-is-blocked"},
+      {t:"회사 메신저 슬랙 안의 클로드 태그", p:"팀 대화방에서 클로드를 불러 일을 시키는 기능이 정식으로 나왔어요. (팀·기업 요금제)", d:"12/8", co:"claude", name:"클로드", src:"OpenTools", url:"https://opentools.ai/news/claude-cryptanalysis-ban-usage-policy-what-is-blocked"},
+      {t:"제미나이 업무 에이전트, 모든 규모 회사로", p:"작은 회사도 웹과 휴대폰에서 쓸 수 있게 됐고, PC 앱은 나중에 나온대요.", d:"12/9", co:"gemini", name:"제미나이", src:"RTTNews", url:"https://www.rttnews.com/3721929/google-launches-gemini-agent-with-expanded-ai.aspx"}
+    ],
+    s3:[
+      {t:"클로드 듀엣, 시험판 졸업", p:"연구용 미리보기(시험판) 딱지를 떼고 정식 기능이 됐대요.", d:"12/11", co:"claude", name:"클로드", src:"AI Tools Recap", url:"https://www.aitoolsrecap.com/Month/December"},
+      {t:"내가 만든 그림으로 선물 주문", p:"ChatGPT로 만든 디자인을 컵·옷 같은 기념품으로 바로 주문할 수 있어요.", d:"12/10", co:"gpt", name:"ChatGPT", tags:["us"], src:"공식 업데이트 노트", url:"https://help.openai.com/en/articles/6825453-chatgpt-release-notes"},
+      {t:"받아쓰기 전용 모델 출시", p:"말을 글자로 옮기는 일만 하는 새 제미나이 모델이 나왔어요.", d:"12/11", co:"gemini", name:"제미나이", src:"AI Tools Recap", url:"https://www.aitoolsrecap.com/Month/December"}
+    ]
+  }
+];
+
+(function(){
+  var CO = {claude:"클로드", gemini:"제미나이", gpt:"ChatGPT", etc:"기타 회사"};
+  var ORDER = ["claude","gemini","gpt","etc"];
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  function itemHTML(x){
+    var tags = (x.tags||[]).map(function(t){ return t==="warn" ? '<span class="tag warn">보도 · 확인 필요</span>' : '<span class="tag us">미국</span>'; }).join("");
+    return '<div class="item"><b>'+esc(x.t)+'</b><p>'+esc(x.p)+'</p><div class="meta"><span class="d">'+esc(x.d)+'</span>'+
+      '<span class="co '+x.co+'"><i class="dot" style="background:var(--'+x.co+')"></i>'+esc(x.name)+'</span>'+tags+
+      '<a class="src" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.src)+'</a></div></div>';
+  }
+
+  function drawBars(b, all){
+    var counts = b.days.map(function(day){ return all.filter(function(x){return x.d===day;}); });
+    var data = b.days.map(function(day,i){
+      var names = {}; counts[i].forEach(function(x){ names[x.name]=(names[x.name]||0)+1; });
+      var txt = Object.keys(names).map(function(n){return n+" "+names[n]+"건";}).join(" · ") || "소식 없음";
+      return [day, counts[i].length, txt];
+    });
+    var maxV = Math.max(3, Math.max.apply(null,data.map(function(d){return d[1];})));
+    var W=560,H=210,pl=28,pb=30,pt=16, step=(W-pl)/data.length, bw=Math.min(46, step*.55);
+    var tickStep = maxV>6 ? Math.ceil(maxV/4) : 1;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="날짜별 소식 수 막대 그래프">';
+    for(var g=0; g<=maxV; g+=tickStep){ var y=pt+(H-pt-pb)*(1-g/maxV);
+      s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#ece8dc" stroke-width="1"/>';
+      s+='<text x="'+(pl-8)+'" y="'+(y+4)+'" font-size="12" fill="#8a948d" text-anchor="end">'+g+'</text>'; }
+    var top = Math.max.apply(null,data.map(function(d){return d[1];}));
+    data.forEach(function(d,i){
+      var cx=pl+step*i+step/2, h=(H-pt-pb)*d[1]/maxV, y=H-pb-h, r=Math.min(6,h/2);
+      if(d[1]>0){
+        s+='<path d="M'+(cx-bw/2)+','+(H-pb)+' V'+(y+r)+' Q'+(cx-bw/2)+','+y+' '+(cx-bw/2+r)+','+y+' H'+(cx+bw/2-r)+' Q'+(cx+bw/2)+','+y+' '+(cx+bw/2)+','+(y+r)+' V'+(H-pb)+' Z" fill="'+(d[1]===top?'var(--barHi)':'var(--bar)')+'"/>';
+        s+='<text x="'+cx+'" y="'+(y-6)+'" font-size="13" font-weight="700" fill="#1f2a22" text-anchor="middle">'+d[1]+'</text>';
+      } else {
+        s+='<text x="'+cx+'" y="'+(H-pb-6)+'" font-size="13" fill="#8a948d" text-anchor="middle">0</text>';
+      }
+      s+='<text x="'+cx+'" y="'+(H-8)+'" font-size="13" fill="#55605a" text-anchor="middle">'+d[0]+'</text>';
+      s+='<rect class="hit" data-i="'+i+'" x="'+(cx-step/2)+'" y="'+pt+'" width="'+step+'" height="'+(H-pt-pb)+'" fill="transparent"/>';
+    });
+    s+='</svg>';
+    var box=$("bars"), tip=$("tip");
+    var old = box.querySelector("svg"); if(old) old.remove();
+    box.insertAdjacentHTML("beforeend", s);
+    box.querySelectorAll(".hit").forEach(function(r){
+      function show(){ var d=data[+r.dataset.i], bb=box.getBoundingClientRect(), rb=r.getBoundingClientRect();
+        tip.innerHTML='<b>'+d[0]+'</b> · '+d[1]+'건<br>'+esc(d[2]); tip.style.left=(rb.left-bb.left+rb.width/2)+'px'; tip.style.top=(rb.top-bb.top+20)+'px'; tip.style.opacity=1; }
+      r.addEventListener("mouseenter",show); r.addEventListener("click",show);
+      r.addEventListener("mouseleave",function(){ tip.style.opacity=0; });
+    });
+  }
+
+  function render(b){
+    var all = b.s1.concat(b.s2,b.s3), n = all.length;
+    $("heroSub").textContent = n+"개 소식 중 꼭 볼 것만.";
+    $("heroRange").textContent = b.range+" 소식을 세 칸으로 나눠 정리했어요.";
+    $("kTotal").textContent = n;
+
+    var cnt = {claude:0,gemini:0,gpt:0,etc:0}; all.forEach(function(x){ cnt[x.co]++; });
+    var topK = ORDER.slice().sort(function(a,c){ return cnt[c]-cnt[a]; })[0];
+    $("kTop").textContent = cnt[topK];
+    $("kTopName").textContent = "건 · "+CO[topK];
+    $("kTopFoot").innerHTML = ORDER.filter(function(k){return k!==topK && cnt[k]>0;}).map(function(k){return '<span style="white-space:nowrap">'+CO[k]+" "+cnt[k]+"건</span>";}).join(" · ");
+
+    var warn = all.filter(function(x){ return (x.tags||[]).indexOf("warn")>-1; }).length, ok = n-warn;
+    $("kRing").textContent = ok+"/"+n;
+    $("ringArc").setAttribute("stroke-dasharray", (163.4*ok/n).toFixed(1)+" 163.4");
+    $("ringSvg").setAttribute("aria-label", n+"건 중 "+ok+"건 확인");
+    $("kRingFoot").innerHTML = warn ? warn+'건은 <b style="color:var(--warn)">확인 필요</b>' : '모두 출처 확인';
+
+    var us = all.filter(function(x){ return (x.tags||[]).indexOf("us")>-1; }).length;
+    $("kUs").textContent = us;
+    $("kUsFoot").textContent = us ? "한국에선 아직 못 써요" : "이번엔 미국 전용 소식이 없어요";
+
+    var maxC = Math.max.apply(null, ORDER.map(function(k){return cnt[k];})) || 1;
+    $("coTotal").textContent = n+"건 중";
+    $("hbar").innerHTML = ORDER.map(function(k){
+      return '<div class="hrow"><span class="nm"><i class="dot" style="background:var(--'+k+')"></i>'+(k==="etc"?"기타":CO[k])+'</span>'+
+        '<div class="track"><div class="fill" style="width:'+(cnt[k]/maxC*100)+'%;background:var(--'+k+')"></div></div><span class="kv">'+cnt[k]+'건</span></div>';
+    }).join("");
+
+    drawBars(b, all);
+    $("list1").innerHTML = b.s1.map(itemHTML).join("");
+    $("list2").innerHTML = b.s2.map(itemHTML).join("");
+    $("list3").innerHTML = b.s3.map(itemHTML).join("");
+
+    $("dateLabel").textContent = b.label;
+    $("lastDay").textContent = BRIEFINGS[0].label;
+    document.querySelectorAll(".dpitem").forEach(function(el){ el.setAttribute("aria-current", el.dataset.id===b.id ? "true":"false"); el.setAttribute("aria-selected", el.dataset.id===b.id ? "true":"false"); });
+  }
+
+  /* 날짜 목록 만들기 */
+  $("dateList").innerHTML = BRIEFINGS.map(function(b,i){
+    var n = b.s1.length+b.s2.length+b.s3.length;
+    return '<li><button class="dpitem" role="option" data-id="'+b.id+'"><span><span class="dd">'+b.short+'</span> '+(i===0?'<span class="new">최신</span>':'')+
+      '<br><span class="ds">소식 '+n+'건 · '+b.range.replace(/^.*\(/,"").replace(")","")+'</span></span>'+
+      '<span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></button></li>';
+  }).join("");
+
+  var btn=$("dateBtn"), panel=$("datePanel");
+  function setOpen(o){ panel.classList.toggle("open",o); btn.setAttribute("aria-expanded", o?"true":"false");
+    if(o){ var cur = panel.querySelector('[aria-current="true"]') || panel.querySelector(".dpitem"); setTimeout(function(){ cur && cur.focus(); }, 60); } }
+  btn.addEventListener("click", function(e){ e.stopPropagation(); setOpen(!panel.classList.contains("open")); });
+  document.addEventListener("click", function(e){ if(!panel.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape" && panel.classList.contains("open")){ setOpen(false); btn.focus(); }
+    if(panel.classList.contains("open") && (e.key==="ArrowDown"||e.key==="ArrowUp")){
+      var items=[].slice.call(panel.querySelectorAll(".dpitem")), i=items.indexOf(document.activeElement);
+      i = e.key==="ArrowDown" ? Math.min(items.length-1,i+1) : Math.max(0,i-1); items[i].focus(); e.preventDefault(); }
+  });
+
+  var board=$("board");
+  function pick(id, animate){
+    var b = BRIEFINGS.filter(function(x){return x.id===id;})[0] || BRIEFINGS[0];
+    if(!animate){ render(b); return; }
+    board.classList.add("swap");
+    setTimeout(function(){ render(b); board.classList.remove("swap"); }, 180);
+    try{ history.replaceState(null,"","#"+b.id); }catch(e){}
+  }
+  panel.addEventListener("click", function(e){
+    var it = e.target.closest(".dpitem"); if(!it) return;
+    e.stopPropagation(); setOpen(false); btn.focus(); pick(it.dataset.id, true);
+  });
+
+  pick((location.hash||"").slice(1), false);
+})();
+</script>
+
+</body>
+</html>
