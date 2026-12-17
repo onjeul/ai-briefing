@@ -2,6 +2,23 @@
    새 날짜는 BRIEFINGS 목록 맨 위에 하나씩 더해요.
    디자인은 index.html에 있으니, 이 파일만 바꾸면 내용이 바뀝니다. */
 var BRIEFINGS = [
+  { id:"2026-12-18", label:"2026. 12. 18 (금)", short:"12/18 (금)",
+    range:"어제(12/17)", days:["12/17"],
+    s1:[
+      {t:"프랑스 미스트랄, 값싼 공개 모델 「미스트랄 5」 2종 출시", p:"누구나 내려받아 고쳐 쓸 수 있는 공개(오픈 웨이트) 모델 '나노'와 '플래시'를 내놨어요. 성능은 중국 최고 모델보다 낮지만 돌리는 비용이 훨씬 싸대요. 오픈라우터 자료로는 공개 모델이 AI 사용의 78%를 차지해요(작년 말 31%).", d:"12/17", co:"etc", name:"미스트랄", src:"WIRED", url:"https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"},
+      {t:"MIT 테크리뷰, 「차트 10개로 본 2026년 AI」", p:"중국 공개 모델이 미국 모델을 3~6개월 차이로 바짝 따라왔고, 세계 사람 모양 로봇(휴머노이드)의 약 80%를 중국이 만든대요. 2030년까지 데이터센터에 6.7조 달러가 더 들 수 있다는 전망도 실렸어요.", d:"12/17", co:"etc", name:"MIT 테크놀로지 리뷰", src:"MIT Technology Review", url:"https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/"},
+      {t:"AI 학습자료 회사 머코어 '보안 사고로 일부 작업 멈춤' 인정", p:"AI 회사들에 학습용 데이터를 만들어 주는 머코어가 해킹 사고 뒤 고객과 일부 작업을 잠시 멈췄다고 밝혔어요. 대표는 '24시간 안에 막았고 대부분 이번 주에 다시 시작한다'고 했어요. 앤트로픽·구글도 작업을 멈췄다고 보도됐어요.", d:"12/17", co:"etc", name:"머코어", src:"테크크런치", url:"https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"}
+    ],
+    s2:[
+      {t:"클로드 에이전트 7개에게 회사를 맡겨 봤더니", p:"미국 스타트업 연구진이 클로드 오퍼스 5.5로 만든 AI 에이전트 7개에게 12일 동안 실제 회사를 운영하게 했어요. 33,648달러(약 4,541만 원)를 쓰고 매출은 96달러뿐, 7곳 모두 손해였어요. 아직은 사람이 꼭 함께해야 한다는 교훈이에요.", d:"12/17", co:"claude", name:"클로드", src:"디지털투데이", url:"https://www.digitaltoday.co.kr/en/view/140517/ai-agents-fail-to-run-businesses-spend-45-million-won-and-make-only-96-dollars-in-revenue"},
+      {t:"부부 상담사들, 클로드로 '부부 연습 과제' 만들어요", p:"미국의 한 상담사는 월 200달러짜리 클로드 요금제를 쓰며, 부부에게 줄 짧은 몸 이완 연습 과제를 클로드에게 받아 직접 다듬어 써요. 다만 '이혼 같은 큰 결정은 AI에게 맡기면 안 된다'고 선을 그어요.", d:"12/17", co:"claude", name:"클로드", src:"WIRED", url:"https://www.wired.com/story/these-couples-therapists-are-embracing-ai-to-help-resolve-relationship-conflicts/"},
+      {t:"내 AI 비서가 보험회사 AI와 '보험 흥정'", p:"스페인에서 집주인이 개인 AI 비서에게 월세 보증보험을 찾아 달라고 하면, 보험사 아라그의 AI 에이전트와 서로 협상해 보장 기간(6·9·12·18개월)과 값을 맞춰 제안해 줘요. 가입은 보험사 웹사이트에서 직접 마무리해요(회사 발표).", d:"12/17", co:"etc", name:"인피니트워치·아라그", src:"PR Newswire(야후 파이낸스)", url:"https://finance.yahoo.com/technology/ai/articles/infinitewatch-launches-insurance-ai-agent-195800875.html"}
+    ],
+    s3:[
+      {t:"클로드, 말로 일 시키고 이메일 답장 쓰기", p:"클로드에게 말로 '발표 자료 만들어 줘'처럼 일을 맡기고, 일하는 동안에도 계속 대화할 수 있어요(Pro 이상·Team). 컴퓨터 앱에서 받아쓰기(60개 언어)와 말로 메시지 초안을 쓰는 '퀵 라이트'도 나왔고, 휴대폰 실시간 통역은 시험판이에요.", d:"12/17", co:"claude", name:"클로드", src:"테크크런치", url:"https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"},
+      {t:"제미나이 라이브, 말하는 동안 일을 뒤에서 처리", p:"제미나이와 말로 대화하면서 여러 일을 한꺼번에 맡길 수 있고, 대화를 끝낸 뒤에도 일을 계속해요. 안드로이드·아이폰에 추가 요금 없이 퍼지는 중이고, 70개 넘는 언어를 지원해요.", d:"12/17", co:"gemini", name:"제미나이", src:"비즈니스 스탠다드", url:"https://www.business-standard.com/technology/tech-news/google-adds-agentic-capabilities-to-gemini-live-with-new-models-what-s-new-126121700363_1.html"},
+      {t:"러버블, 말로 휴대폰 앱까지 만들어 앱스토어에", p:"코딩 없이 말로 앱을 만드는 러버블이 이제 아이폰·안드로이드 전용 앱(네이티브 앱)도 만들어 줘요. 시험해 보기와 앱스토어 제출 단계까지 한곳에서 도와주고, 모든 요금제에서 쓸 수 있어요.", d:"12/17", co:"etc", name:"러버블", src:"테크크런치", url:"https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"}
+    ] },
   { id:"2026-12-17", label:"2026. 12. 17 (목)", short:"12/17 (목)",
     range:"어제와 오늘(12/16 ~ 12/17)", days:["12/16","12/17"],
     s1:[
