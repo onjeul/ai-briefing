@@ -2,6 +2,24 @@
    새 날짜는 BRIEFINGS 목록 맨 위에 하나씩 더해요.
    디자인은 index.html에 있으니, 이 파일만 바꾸면 내용이 바뀝니다. */
 var BRIEFINGS = [
+  { id:"2026-12-17", label:"2026. 12. 17 (목)", short:"12/17 (목)",
+    range:"어제와 오늘(12/16 ~ 12/17)", days:["12/16","12/17"],
+    s1:[
+      {t:"구글, 보안 전용 AI 「제미나이 티타늄」 공개", p:"해킹 약점을 찾고 고치는 데 특화된 모델이에요. 크롬에서 몰랐던 약점 140개를 찾았대요. 심사를 통과한 기관·기업만 쓸 수 있어요.", d:"12/17", co:"gemini", name:"제미나이", src:"구글 공식 블로그", url:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"},
+      {t:"구글, 어린이 개인정보 문제로 10억 달러 합의", p:"13세 미만에게 부모 동의 없이 제미나이를 쓰게 했다는 미국 공정거래위원회(FTC) 주장을 합의로 끝냈어요. 학교는 AI 기능 없는 검색을 고를 수 있게 된대요.", d:"12/17", co:"gemini", name:"구글", src:"테크크런치", url:"https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/"},
+      {t:"리플릿, 코딩 에이전트 회사 클라인 인수", p:"코딩 도우미 클라인은 1,500만 번 넘게 내려받았고 매일 10만 명 넘게 써요. 기존 유료 이용권은 2027년 1월 15일까지만 쓸 수 있대요.", d:"12/17", co:"etc", name:"리플릿·클라인", src:"Unite.AI", url:"https://www.unite.ai/replit-acquires-cline-to-expand-enterprise-ai-deployment-options/"}
+    ],
+    s2:[
+      {t:"회사 안 '입사·퇴사·노트북' 요청을 AI가 처리", p:"젠데스크가 직원 요청을 끝까지 처리하는 AI 에이전트를 내놨어요. 미리 써 본 300개 회사가 5주 동안 일을 600만 번 자동으로 돌려 약 50만 시간을 아꼈대요(회사 발표).", d:"12/16", co:"etc", name:"젠데스크", src:"techpartner.news", url:"https://www.techpartner.news/news/zendesk-launches-employee-service-ai-agents-to-automate-end-to-end-workplace-requests-631151"},
+      {t:"공장 사고 보고서, 사진 한 장으로 채워요", p:"안전관리 회사 코리티의 AI 에이전트를 매일 쓰는 고객이 3개월 만에 3배 넘게 늘었대요. 한 자동차 회사는 미국 40곳 넘는 공장에서 쓰고, 말로 하는 사고 보고가 90초도 안 걸렸어요.", d:"12/16", co:"etc", name:"코리티", src:"GlobeNewswire", url:"https://www.financialcontent.com/article/gnwcq-2026-12-16-cority-reports-3x-jump-in-ai-agent-usage-since-august-as-industrial-firms-target-long-standing-operating-risks"},
+      {t:"코인베이스도 'AI 에이전트가 직원보다 많아요'", p:"앤트로픽이 에이전트 수가 직원보다 훨씬 많다고 하자, 코인베이스 대표도 '우리도 그렇다'고 답했어요. 정확한 숫자는 밝히지 않았어요.", d:"12/17", co:"etc", name:"코인베이스", src:"Benzinga", url:"https://www.benzinga.com/crypto/cryptocurrency/26/12/64236517/brian-armstrong-says-ai-agents-substantially-outnumber-employees-at-coinbase-like-anthropic"}
+    ],
+    s3:[
+      {t:"제미나이 맥 '컴퓨터 대신 조작', 한국 무료로", p:"맥 컴퓨터에서 제미나이가 앱을 대신 조작해 주는 기능을 무료 사용자(만 18세 이상 개인 계정)도 쓸 수 있게 됐어요. 미국·인도·일본·한국에서, 영어로 돼요.", d:"12/16", co:"gemini", name:"제미나이", src:"The Next Web", url:"https://thenextweb.com/news/google-gemini-mac-computer-use-free-four-countries"},
+      {t:"파워포인트 안의 클로드, 슬라이드 여러 장을 한꺼번에", p:"클로드 포 파워포인트가 슬라이드를 한 장씩이 아니라 여러 장을 동시에 만들어 줘요. 정식 기능이에요.", d:"12/16", co:"claude", name:"클로드", src:"클로드 공식 변경 기록", url:"https://claude.com/changelog"},
+      {t:"오픈AI 코덱스, 새 대화는 GPT-6.3 Astra로", p:"코딩 도우미 코덱스(Codex)의 새 대화가 GPT-6.3 Astra 모델로 시작돼요. 사용 한도의 70%·85%에 이르면 알려 주는 기능도 생겼어요.", d:"12/16", co:"gpt", name:"ChatGPT 코덱스", src:"Releasebot(오픈AI 업데이트 모음)", url:"https://releasebot.io/updates/openai"}
+    ]
+  },
   { id:"2026-12-16", label:"2026. 12. 16 (수)", short:"12/16 (수)",
     range:"최근 사흘(12/14 ~ 12/16)", days:["12/14","12/15","12/16"],
     s1:[
