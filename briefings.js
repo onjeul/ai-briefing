@@ -2,6 +2,23 @@
    새 날짜는 BRIEFINGS 목록 맨 위에 하나씩 더해요.
    디자인은 index.html에 있으니, 이 파일만 바꾸면 내용이 바뀝니다. */
 var BRIEFINGS = [
+  { id:"2026-12-19", label:"2026. 12. 19 (토)", short:"12/19 (토)",
+    range:"어제(12/18)", days:["12/18"],
+    s1:[
+      {t:"정부, 내년 'AI 에이전트 오픈랩'·'대신 결제' 실증 추진", p:"배경훈 부총리 겸 과기정통부 장관이 '에이전틱 AI 커넥트 2026'에서 밝혔어요. AI 에이전트(대신 일해 주는 AI)가 안전한지 시험해 보는 '오픈랩'을 열고, AI가 이용자 대신 물건을 사고 결제하는 서비스도 금융·쇼핑 회사와 함께 시험해요. 행사에는 600여 명이 왔어요.", d:"12/18", co:"etc", name:"과학기술정보통신부", src:"디지털데일리", url:"https://www.ddaily.co.kr/page/view/2026121813515784786"},
+      {t:"엔비디아, 클라우드 회사에 '고객의 고객'까지 살피라고 요구", p:"엔비디아가 AI 칩을 빌려주는 클라우드(인터넷으로 컴퓨터를 빌려주는) 회사들에게, 미국 수출 규제를 어긴 것으로 알거나 의심되는 일을 알리라고 요구했대요. CNBC가 문서를 보고 전한 내용이에요. 칩이 중국으로 몰래 넘어가는 걸 막으려는 것으로, 칩 배송이 늦어질 수 있대요.", d:"12/18", co:"etc", name:"엔비디아", src:"CNBC", url:"https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html", tags:["warn"]},
+      {t:"트루콜러, '전화 대신 받아 주는 AI' 하이로빈 회사 인수", p:"발신자 확인 앱 트루콜러가 인도 회사 태스크지니를 100% 사기로 했어요. 이 회사의 '하이로빈'은 걸려 온 전화와 거는 전화를 AI가 알아서 처리하는 앱이에요. 인수는 2027년 초에 마무리될 예정이에요.", d:"12/18", co:"etc", name:"트루콜러", src:"트루콜러 보도자료", url:"https://corporate.truecaller.com/newsroom/press-release/truecaller-enters-into-an-agreement-to-acquire-taskgenie-pvt.-ltd-%2F-hirobin%2C-the-personal-ai-agent-for-your-calls?id=CD02231408967731"}
+    ],
+    s2:[
+      {t:"반도체 공장에 AI 에이전트 21종, 밤새 설비 기록 살펴요", p:"솔트웨어가 반도체 공장용 AI 에이전트 21종을 만들었어요. 매일 밤 설비 기록 2억 건을 점검해 이상 징후를 찾고, 담당자가 출근하기 전에 보고서도 써 둬요. 도면 한 장을 넣으면 5만 장 중 비슷한 도면을 찾아 주고, 마지막 검토·승인은 사람이 해요.", d:"12/18", co:"etc", name:"솔트웨어", src:"지디넷코리아", url:"https://zdnet.co.kr/view/?no=20261218162929"},
+      {t:"한국형 AI 비서 '피클', 50여 일 만에 한 달 이용자 100만 명", p:"AI가 사람 대신 컴퓨터를 써서 일을 해 주는 '피클'이 출시 50여 일 만에 월간 이용자(MAU) 100만 명을 넘었대요. 말로 게임이나 일정 관리 페이지를 만드는 '미니앱'은 약 2주 만에 60만 개가 만들어졌어요.", d:"12/18", co:"etc", name:"피클", src:"지디넷코리아", url:"https://zdnet.co.kr/view/?no=20261218145022"},
+      {t:"1세대 챗봇 '심심이', 먼저 '잘 지내?' 묻는 AI로", p:"2002년에 나온 심심이가 활동량·수면·이동 등 평소 생활 변화를 보고 먼저 말을 거는 AI로 바뀌고 있어요. 걸음 수가 줄면 '우울하다'고 단정하지 않고 가볍게 산책을 권해요. 이용자가 허락한 만큼만 다가가도록 만들었대요.", d:"12/18", co:"etc", name:"심심이", src:"뉴시스", url:"https://www.newsis.com/view/NISX20261218_0003915453"}
+    ],
+    s3:[
+      {t:"구글, 빠르고 값싼 새 모델 「제미나이 헬륨」 공개", p:"이전 모델(제미나이 하이드로젠)만큼 똑똑하면서 답을 쓸 때 쓰는 양(토큰)은 40% 넘게 줄였대요. 코딩 비용은 20~30% 낮아졌다고 해요. 12/18부터 제미나이 앱 등에 퍼지고, 구글 검색 AI 모드에서는 AI Pro·Ultra 구독자가 쓸 수 있어요.", d:"12/18", co:"gemini", name:"제미나이", src:"구글 블로그", url:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"},
+      {t:"ChatGPT 음성 대화, 카메라로 보여 주며 물어봐요", p:"ChatGPT 음성 모드에서 휴대폰 카메라로 주변을 보여 주거나 화면을 공유하면, 보이는 걸 보고 답해 줘요. 메뉴판 번역, 부품 찾기, 가구 조립 안내 같은 데 쓸 수 있어요. Plus·Pro·Business·Enterprise 사용자 기본 음성 모델이 됐고, 새 목소리 15개도 나왔어요.", d:"12/18", co:"gpt", name:"ChatGPT", src:"테크크런치", url:"https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"},
+      {t:"클로드 시트·화이트보드, 무료 요금제에서도", p:"표를 만들고 계산하는 '클로드 시트'와 함께 생각을 펼치는 '화이트보드'를 이제 무료 요금제에서도 쓸 수 있어요. 앤트로픽 요금 안내 페이지가 바뀐 것이 확인됐어요. 두 기능은 아직 시험판(베타)이에요.", d:"12/18", co:"claude", name:"클로드", src:"PricingSaaS", url:"https://pricingsaas.com/news/article/anthropic-opened-claude-sheets-and-whiteboards-to-free-plan-users"}
+    ] },
   { id:"2026-12-18", label:"2026. 12. 18 (금)", short:"12/18 (금)",
     range:"어제(12/17)", days:["12/17"],
     s1:[
