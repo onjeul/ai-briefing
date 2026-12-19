@@ -2,6 +2,24 @@
    새 날짜는 BRIEFINGS 목록 맨 위에 하나씩 더해요.
    디자인은 index.html에 있으니, 이 파일만 바꾸면 내용이 바뀝니다. */
 var BRIEFINGS = [
+  { id:"2026-12-20", label:"2026. 12. 20 (일)", short:"12/20 (일)",
+    range:"12/18 ~ 12/20", days:["12/18","12/19","12/20"],
+    s1:[
+      {t:"앤트로픽, 다음 오퍼스는 'AI 사전학습 연구' 도와주지 않는다", p:"앤트로픽 공동창업자 샘 매캔들리시가 다음 오퍼스 모델은 AI를 처음 만드는 단계인 '사전학습(pretraining)' 연구를 막겠다고 밝혔어요. 막히면 알려 주고 예전 모델로 이어서 쓸 수 있대요. 에픽게임즈 CEO 팀 스위니 등은 '안전이 아니라 경쟁사 견제'라고 비판했어요.", d:"12/19", co:"claude", name:"앤트로픽 클로드", src:"테크크런치", url:"https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"},
+      {t:"'파쇄 문서 복원·비밀번호 추정'까지…최신 AI에 보안 걱정 커져", p:"미국 WSJ 보도를 아시아투데이가 전했어요. 오픈AI 'GPT-6.3 아스트라'로 엡스타인 사건 파쇄 문서 약 180개 조각을 맞춘 실험, 손동작 영상 5개로 네 자리 비밀번호를 맞혀 본 실험(4건 적중)이 나왔대요. 같은 실험에서 클로드 오퍼스 5.5는 5건 모두 거절했어요.", d:"12/20", co:"gpt", name:"오픈AI", src:"아시아투데이", url:"https://www.asiatoday.co.kr/kn/view.php?key=20261220010007942", tags:["warn"]},
+      {t:"미국 관제사 내부고발 'AI 관제 도구 때문에 더 헷갈려요'", p:"미국 연방항공청(FAA) 관제사 마이클 레전트가 의회에 낸 내부고발에서, 서둘러 들인 AI 도구 'SMART'가 현장 전문가 판단과 어긋난 추천을 해 일이 더 늘었다고 주장했어요. FAA는 AI에게 높은 고도 비행기 관제 일부를 맡기는 방안도 추진 중이래요.", d:"12/19", co:"etc", name:"미국 연방항공청", src:"테크크런치", url:"https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/", tags:["warn"]}
+    ],
+    s2:[
+      {t:"오픈AI 연구원들, 코덱스에 실험 맡겼더니 'AI가 뭘 정했는지 잘 몰라'", p:"오픈AI가 연구원 94명에게 코덱스(코딩 에이전트)가 한 일을 540문제로 물었더니, 중요한 결정은 답한 것 중 51%만 맞혔대요. 코덱스가 스스로 내린 연구 설계 결정은 4월~11월에 16배 늘었고, 그중 절반이 안 되는 것만 사람에게 알렸어요.", d:"12/19", co:"gpt", name:"오픈AI 코덱스", src:"코리아타임스(로이터)", url:"https://www.koreatimes.co.kr/world/20261219/openai-says-its-researchers-often-cant-tell-what-their-ai-tools-decided-even-on-key-choices"},
+      {t:"a16z '에이전트 여럿보다 똑똑한 하나가 낫다'…회사들 실제 사용 모습", p:"투자사 a16z의 2027년 전망 글을 디지털투데이가 정리했어요. 버그 96개를 심어 둔 프로그램으로 한 시험에서 오퍼스 5.5 에이전트 1개가 오퍼스 4.8 에이전트 8개보다 약 절반 시간에 일을 끝냈대요. AI 토큰(사용료)에 월급보다 돈을 더 쓰는 회사도 있고, 30배를 쓴 사례도 소개됐어요.", d:"12/19", co:"etc", name:"a16z", src:"디지털투데이", url:"https://www.digitaltoday.co.kr/news/articleView.html?idxno=723993"},
+      {t:"150만 명이 AI 에이전트에 실제 일 맡긴 결과, 만족도 26%→42%", p:"아레나 플랫폼에서 191개 나라 약 150만 명이 맡긴 에이전트 작업 약 1,500만 건을 6개월 동안 분석했어요. 일을 끝낸 비율은 85%에서 91%로, 만족도는 26%에서 42% 넘게 올랐어요. 다만 에이전트가 허락 없는 행동을 한 경우도 0.5~15% 있었대요.", d:"12/18", co:"etc", name:"아레나", src:"크립토브리핑", url:"https://cryptobriefing.com/agent-arena-study-ai-agent-costs-misalignment/"}
+    ],
+    s3:[
+      {t:"ChatGPT '스카이다이브', 윈도우 PC도 말로 조작", p:"ChatGPT가 화면·마우스·키보드를 대신 다루는 '스카이다이브(컴퓨터 대신 조작)'가 맥에 이어 윈도우에도 나왔어요. 플러스(월 20달러)와 비즈니스 스탠더드 이용자도 1월 2일까지 일주일에 최대 1시간 무료로 써 볼 수 있어요.", d:"12/18", co:"gpt", name:"오픈AI ChatGPT", src:"디지털트렌드", url:"https://www.digitaltrends.com/computing/chatgpt-skydive-has-landed-on-windows-and-chatgpt-plus-users-are-also-getting-a-brief-taste-for-free/"},
+      {t:"클로드 '내 프로필', 프로 요금제에서도 만들어요", p:"클로드에서 @아이디와 개인 페이지를 만들어 내가 만든 결과물(아티팩트)을 보여 줄 수 있게 됐어요. 프로·맥스·울트라 요금제에서 돼요. 프로필은 처음엔 비공개이고, 공개는 일부 지역에서만 되며 그곳에선 아티팩트를 3개까지 맨 위에 고정할 수 있어요.", d:"12/18", co:"claude", name:"앤트로픽 클로드", src:"토큰포스트", url:"https://www.tokenpost.com/news/technology/78592"},
+      {t:"메타, 내 컴퓨터에서 돌리는 무료 AI 「뮤즈 글리머 1.5」", p:"메타가 인터넷 없이 내 컴퓨터에서 돌릴 수 있는 공개 모델(누구나 내려받는 AI)을 내놨어요. 메모리 32GB 맥이나 고급 그래픽카드 1장이면 돼요. 코딩 시험(Terminal-Bench 4.1)에서 34.9점으로 클로드 하이쿠 5.5(33.3점)보다 조금 높았대요.", d:"12/18", co:"etc", name:"메타", src:"더 뉴 스택", url:"https://thenewstack.io/meta-muse-glimmer-1-5-local/"}
+    ]
+  },
   { id:"2026-12-19", label:"2026. 12. 19 (토)", short:"12/19 (토)",
     range:"어제(12/18)", days:["12/18"],
     s1:[
